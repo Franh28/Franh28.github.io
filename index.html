@@ -3,8 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Archivo de Fran</title>
+<title>Portfolio de Fran</title>
 <meta name="claude:search" content="Portfolio de ciberseguridad con estética de panel HUD en negro y grises: esquinas biseladas, ficha de identidad tipo terminal, paneles de formación y herramientas, tarjetas de proyectos, formulario de contacto y una terminal interactiva con comandos como /help, /about y /contact.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-512.png" type="image/png" sizes="512x512">
+<link rel="apple-touch-icon" href="favicon-512.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -202,7 +205,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       </div>
       <div class="panel bev"><div class="in stackp">
         <span class="lbl" style="text-align:right">WHO AM I ??</span>
-        <div class="tabs" role="tablist" id="tabs"><button role="tab" aria-selected="true" data-t="0">Formación</button><button role="tab" aria-selected="false" data-t="1">Seguridad web</button><button role="tab" aria-selected="false" data-t="2">Desarrollo</button></div>
+        <div class="tabs" role="tablist" id="tabs"><button role="tab" aria-selected="true" data-t="0">Formación</button></div>
         <div id="tabp"></div>
       </div></div>
     </div>
@@ -331,7 +334,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     ["Ingeniería del Software, Universidad de Sevilla", ["4º curso","Java","Spring Boot","React"], ""],
     ["Ingeniería Informática – Ingeniería del Software · Universidad de Sevilla", ["Desde 2023","4º curso"], "Grado en Ingeniería Informática, mención en Ingeniería del Software."]
   ];
-  const tabsets = [[3,0,1],[0],[2]];
+  const tabsets = [[3,0,1]];
   const showTab = i => {
     for (const b of $("tabs").children) b.setAttribute("aria-selected", b.dataset.t == i);
     $("tabp").innerHTML = tabsets[i].map(k => { const [t,c,p] = tabs[k]; return `<div class="panel"><h3>${t}</h3><div class="chips">${c.map((x,j) => `<span${j ? "" : ' class="on"'}>${x}</span>`).join("")}</div>${p ? `<p style="margin-top:10px;font-size:13.5px;color:var(--mut)">${p}</p>` : ""}</div>`; }).join("");
