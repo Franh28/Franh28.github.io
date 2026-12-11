@@ -126,7 +126,7 @@
 <section class="page" id="contacto">
   <div class="band"><div class="wrap">
     <div class="sechead"><h2>Contacto</h2><p>¿Prácticas, trabajo, una pregunta o un proyecto? Escríbeme.</p></div>
-    <form class="form panel bev" id="form" novalidate><div class="in">
+    <form class="form panel bev" id="form" action="https://formspree.io/f/xvkrkayy" method="POST" novalidate><div class="in">
       <label for="f-n">Nombre *</label><input id="f-n" name="nombre" required autocomplete="name" maxlength="100">
       <label for="f-e">Correo *</label><input id="f-e" name="email" type="email" required autocomplete="email" maxlength="150">
       <label for="f-s">Asunto</label><input id="f-s" name="asunto" maxlength="150" placeholder="Prácticas, proyecto, pregunta…">
@@ -139,6 +139,17 @@
   </div></div>
 </section>
 </main>
+
+<dialog class="pop" id="sent" aria-labelledby="sent-t">
+  <div class="panel bev"><div class="in">
+    <span class="ticks"><i></i><i></i><i></i><i></i></span>
+    <div class="pop-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></div>
+    <span class="lbl">TRANSMISIÓN COMPLETADA</span>
+    <h3 id="sent-t">¡Mensaje enviado!</h3>
+    <p>Te responderé lo antes posible.</p>
+    <form method="dialog"><button class="btn pri" autofocus>Cerrar</button></form>
+  </div></div>
+</dialog>
 
 <footer><div class="wrap"><span>© 2026 Francisco Javier Herrera De Isla</span><span>Sevilla, España</span></div></footer>
 

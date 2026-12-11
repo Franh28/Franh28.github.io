@@ -87,6 +87,10 @@
     const form = $("form"), out = $("ok"), btn = $("f-btn");
     const say = (msg, err) => { out.textContent = msg; out.classList.toggle("err", !!err); };
     const mailto = document.querySelector('a[href^="mailto:"]')?.getAttribute("href");
+    // Pop-up de "¡Mensaje enviado!": se cierra con el botón, con Esc o pulsando fuera
+    const sent = $("sent");
+    const showSent = () => sent.showModal ? sent.showModal() : say("¡Mensaje enviado! Te responderé lo antes posible.");
+    sent.addEventListener("click", e => { if (e.target === sent) sent.close(); });
     form.addEventListener("submit", async e => {
       e.preventDefault();
       const f = { n: $("f-n"), e: $("f-e"), s: $("f-s"), m: $("f-m") };
@@ -110,10 +114,13 @@
       try {
         const data = new FormData(form); data.set("_subject", asunto); data.set("_replyto", f.e.value.trim());
         const r = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, { method: "POST", body: data, headers: { Accept: "application/json" } });
-        if (!r.ok) throw new Error(r.status);
-        form.reset(); say("¡Mensaje enviado! Te responderé lo antes posible.");
-      } catch {
-        say("No se ha podido enviar. Prueba de nuevo o escríbeme directamente al correo de abajo.", true);
+        if (!r.ok) {
+          const j = await r.json().catch(() => ({}));
+          throw new Error(j.errors?.map(x => x.message).join(" ") || "");
+        }
+        form.reset(); say(""); showSent();
+      } catch (err) {
+        say(`No se ha podido enviar${err.message ? ` (${err.message})` : ""}. Prueba de nuevo o escríbeme directamente al correo de abajo.`, true);
       } finally { btn.disabled = false; btn.textContent = "Enviar"; }
     });
   }
