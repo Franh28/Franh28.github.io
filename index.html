@@ -98,17 +98,21 @@ span.ph{display:inline-block;padding:3px 9px}
 .bays{display:grid;gap:14px}
 .tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
 .tool{border:1px solid var(--ln);background:linear-gradient(180deg,#232327,#141416);padding:14px 10px;display:grid;justify-items:center;gap:8px;text-align:center;font-size:12.5px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
-.tool b{width:46px;height:46px;display:grid;place-items:center;font:700 16px "Chakra Petch",sans-serif;background:linear-gradient(180deg,#f2f2f4,#a9a9b0);color:#0a0a0b;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.tool b{width:52px;height:52px;display:grid;place-items:center;background:linear-gradient(180deg,#2c2c31,#0c0c0e);box-shadow:inset 0 0 0 1px var(--ln2);clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.tool b img{width:28px;height:28px;display:block}
 .projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
 .proj h3{font-size:18px}
 .proj p{color:var(--mut);font-size:13.5px;margin:8px 0}
 .proj .tg{font-size:12.5px;color:#cfcfd5}
-.shot{aspect-ratio:16/9;margin:12px 0;border:1px solid var(--ln);background:linear-gradient(135deg,#26262b,#0e0e10);display:grid;place-items:center;font-size:12px;color:var(--mut)}
+.shot{aspect-ratio:16/9;margin:0 0 14px;border:1px solid var(--ln);background:linear-gradient(135deg,#26262b,#0e0e10);overflow:hidden}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s}
+.proj:hover .shot img{transform:scale(1.04)}
+.proj .stat{display:flex;align-items:baseline;gap:8px;margin-top:6px}
+.proj .stat b{font:700 24px/1 "Chakra Petch",sans-serif;color:var(--hi)}
+.proj .stat small{font-size:12px;color:var(--mut)}
+.proj .tg{margin-bottom:14px}
 .proj .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
 .proj .row a{font-size:13px}
-.shot span{display:grid;justify-items:center;gap:2px}
-.shot b{font:700 clamp(30px,3.4vw,44px)/1 "Chakra Petch",sans-serif;color:var(--hi)}
-.shot small{font-size:12px;color:var(--mut)}
 .proj .in{display:flex;flex-direction:column}
 .proj .row{margin-top:auto}
 .form{max-width:640px;margin:0 auto}
@@ -206,7 +210,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 
 <section class="page" id="contacto">
   <div class="band"><div class="wrap">
-    <div class="sechead"><h2>Contacto</h2><p>¿Prácticas, una pregunta o un proyecto? Escríbeme.</p></div>
+    <div class="sechead"><h2>Contacto</h2><p>¿Prácticas, trabajo, una pregunta o un proyecto? Escríbeme.</p></div>
     <form class="form panel bev" id="form" novalidate><div class="in">
       <label for="f-n">Nombre *</label><input id="f-n" required autocomplete="name">
       <label for="f-e">Correo *</label><input id="f-e" type="email" required autocomplete="email">
@@ -286,21 +290,21 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   showTab(0);
 
   const bays = [
-    ["Herramientas de seguridad", [["Bp","Burp Suite"],["10","OWASP Top 10"],["PS","PortSwigger"],["HB","HTB Academy"]]],
-    ["Lenguajes", [["Jv","Java"],["Py","Python"],["JS","JavaScript"],["TS","TypeScript"],["SQL","SQL"]]],
-    ["Web y backend", [["Sb","Spring Boot"],["Re","React"],["Nd","Node.js"],["As","Astro"],["My","MySQL"],["Dk","Docker"]]],
-    ["Herramientas", [["Gt","Git"],["GH","GitHub"],["$_","Linux"],["Ob","Obsidian"]]]
+    ["Herramientas de seguridad", [["burpsuite","Burp Suite"],["owasp","OWASP Top 10"],["portswigger","PortSwigger"],["hackthebox","HTB Academy"],["kalilinux","Kali Linux"],["wireshark","Wireshark"]]],
+    ["Lenguajes", [["java","Java"],["python","Python"],["javascript","JavaScript"],["typescript","TypeScript"],["sql","SQL"]]],
+    ["Web y backend", [["springboot","Spring Boot"],["react","React"],["nodedotjs","Node.js"],["astro","Astro"],["mysql","MySQL"],["docker","Docker"]]],
+    ["Herramientas", [["git","Git"],["github","GitHub"],["linux","Linux"],["obsidian","Obsidian"]]]
   ];
-  $("bays").innerHTML = bays.map(([t,items]) => `<div class="panel bev"><div class="in"><span class="ticks"><i></i><i></i><i></i><i></i></span><h3 style="font-size:18px;margin-bottom:14px">${t}</h3><div class="tools">${items.map(([a,n]) => `<div class="tool"><b>${a}</b>${n}</div>`).join("")}</div></div></div>`).join("");
+  $("bays").innerHTML = bays.map(([t,items]) => `<div class="panel bev"><div class="in"><span class="ticks"><i></i><i></i><i></i><i></i></span><h3 style="font-size:18px;margin-bottom:14px">${t}</h3><div class="tools">${items.map(([a,n]) => `<div class="tool"><b><img src="icons/${a}.svg" alt="" loading="lazy"></b>${n}</div>`).join("")}</div></div></div>`).join("");
 
   const projects = [
-    ["Cerebro digital","Mis notas de PortSwigger Academy en Obsidian: teoría, chuleta y solución de cada laboratorio, organizadas por tema y nivel.","Obsidian · Markdown · Burp Suite","128","labs resueltos · 21 temas","https://github.com/Franh28/Cerebro-digital"],
-    ["CTF con retos web propios","Plataforma CTF basada en CTFd, hecha con Jaime García, con retos propios de SQL injection, XSS y lógica de negocio. Me encargué del despliegue con Docker Compose, la plantilla de retos y las pistas.","Python · CTFd · Docker","4","retos web propios","https://github.com/Franh28/CTFd"],
-    ["Pocket Imperium","Juego de mesa digital con partidas en tiempo real, chat y estadísticas, hecho en equipo para la asignatura DP1. Trabajé en el tablero y la puntuación del frontend, la paginación de usuarios y los tests de controladores.","Java 21 · Spring Boot · React · WebSockets","6","personas en el equipo","https://github.com/gii-is-DP1/dp1-2025-2026-l4-3"],
-    ["Senku IA","Pendiente: descripción del proyecto y tu papel en él.","Stack: pendiente","","","https://github.com/JaimeGarcia2005/senku_ia"],
-    ["Este portfolio","Web estática con terminal interactiva, publicada en GitHub Pages.","HTML · CSS · JavaScript","/help","prueba la terminal","https://github.com/Franh28/Franh28.github.io"]
+    ["Cerebro digital","Mis notas de PortSwigger Academy en Obsidian: teoría, chuleta y solución de cada laboratorio, organizadas por tema y nivel.","Obsidian · Markdown · Burp Suite","128","labs resueltos · 21 temas","https://github.com/Franh28/Cerebro-digital","cerebro"],
+    ["CTF con retos web propios","Plataforma CTF basada en CTFd, hecha con Jaime García Castillejo-Carmona, con retos propios de SQL injection, XSS y lógica de negocio. Me encargué del despliegue con Docker Compose, la plantilla de retos y las pistas.","Python · CTFd · Docker","4","retos web propios","https://github.com/Franh28/CTFd","ctf"],
+    ["Pocket Imperium","Juego de mesa digital con partidas en tiempo real, chat y estadísticas, hecho en equipo para la asignatura DP1. Trabajé en el tablero y la puntuación del frontend, la paginación de usuarios y los tests de controladores.","Java 21 · Spring Boot · React · WebSockets","6","personas en el equipo","https://github.com/gii-is-DP1/dp1-2025-2026-l4-3","pocket"],
+    ["Senku automático","Sistema de planificación automática que resuelve el Senku (solitario), hecho con Jaime García Castillejo-Carmona  para la asignatura de IA. Modelamos el juego en PDDL y comparamos el planificador Fast Downward con un Beam Search propio en Python, guiado por una heurística Pagoda. Nuestro Beam Search resolvió los 4 tableros en menos de 5 s.","Python · PDDL · Unified Planning · Fast Downward","4","tableros resueltos · < 5 s cada uno","https://github.com/JaimeGarcia2005/senku_ia","senku"],
+    ["Este portfolio","Web estática con terminal interactiva, publicada en GitHub Pages.","HTML · CSS · JavaScript","/help","prueba la terminal","https://github.com/Franh28/Franh28.github.io","portfolio"]
   ];
-  $("projects").innerHTML = projects.map(([t,d,g,n,sub,u]) => `<article class="panel bev proj"><div class="in"><h3>${t}</h3><p>${d}</p><div class="tg">${g}</div><div class="shot">${n ? `<span><b>${n}</b><small>${sub}</small></span>` : `<span class="ph">Pendiente</span>`}</div><div class="row"><a class="btn" href="${u}" style="min-height:38px;padding:6px 14px">Código ↗</a></div></div></article>`).join("");
+  $("projects").innerHTML = projects.map(([t,d,g,n,sub,u,img]) => `<article class="panel bev proj"><div class="in"><div class="shot"><img src="img/proyectos/${img}.svg" alt="" loading="lazy"></div><h3>${t}</h3>${n ? `<div class="stat"><b>${n}</b><small>${sub}</small></div>` : ""}<p>${d}</p><div class="tg">${g}</div><div class="row"><a class="btn" href="${u}" style="min-height:38px;padding:6px 14px">Código ↗</a></div></div></article>`).join("");
 
   $("form").addEventListener("submit", e => {
     e.preventDefault();
