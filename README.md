@@ -4,9 +4,25 @@ Portfolio personal de Francisco Javier Herrera De Isla: ingeniero informático d
 
 Web estática (HTML, CSS y JavaScript, sin dependencias) publicada con GitHub Pages en https://franh28.github.io
 
-## Archivos
-- `index.html`: la web (páginas Inicio, Skills, Proyectos y Contacto).
-- `terminal.js` / `terminal.css`: terminal interactiva (`/help`, `/about`, `/skills`, `/contact`...). Los textos se editan en el objeto `DATA` de `terminal.js`.
+## Estructura
+```
+index.html                 la web (Inicio, Skills, Proyectos, CV y Contacto)
+assets/
+  css/
+    styles.css             estilos de la web
+    terminal.css           estilos de la terminal
+  js/
+    main.js                lluvia Matrix, Formación, Skills, Proyectos, formulario y navegación
+    terminal.js            terminal interactiva (/help, /about, /skills, /contact...); textos en el objeto DATA
+  img/
+    foto.png               foto de perfil
+    favicon/               icono de la pestaña (SVG y PNG 512x512)
+    icons/                 logos de las skills
+    proyectos/             imágenes de las tarjetas de proyectos
+  docs/
+    CV_Francisco_Herrera.pdf
+```
 
-## Pendiente
-Busca "Pendiente" en `index.html` y `terminal.js` para encontrar los huecos por rellenar (foto, proyectos, labs, LinkedIn, correo y CV).
+- Para añadir una skill: deja su logo en `assets/img/icons/` y añádela al array `bays` de `assets/js/main.js`.
+- Para añadir un proyecto: deja su imagen en `assets/img/proyectos/` y añádelo al array `projects` de `assets/js/main.js`.
+- Para cambiar el CV: sustituye `assets/docs/CV_Francisco_Herrera.pdf` manteniendo el mismo nombre.

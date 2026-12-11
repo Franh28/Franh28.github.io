@@ -1,5 +1,5 @@
 /* Terminal interactiva del portfolio (comandos con barra: /help, /about...).
-   Uso: <div class="term" data-term></div> + terminal.css + este script al final del body.
+   Uso: <div class="term" data-term></div> + assets/css/terminal.css + este script al final del body.
    Edita DATA para cambiar lo que responde. Acepta comandos con o sin barra. */
 (() => {
   const DATA = {
