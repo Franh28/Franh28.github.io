@@ -125,6 +125,26 @@ span.ph{display:inline-block;padding:3px 9px}
 .termw .term{--t-bg:#0d0d0f;--t-bar:#18181b;border-radius:0;clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
 footer{border-top:1px solid var(--ln);padding:22px max(4vw,16px);font-size:13px;color:var(--mut);background:radial-gradient(60% 120% at 50% 100%,#1f1f23,transparent 70%)}
 footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cvw{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;align-items:center}
+.cvw .txt h2{font-size:clamp(30px,4vw,44px)}
+.cvw .txt>p{color:var(--mut);margin:14px 0 20px}
+.cvkv{margin-bottom:24px}
+.cvbtns{display:flex;gap:12px;flex-wrap:wrap}
+.sheet{position:relative;display:block;max-height:520px;overflow:hidden;text-decoration:none;background:#fff;color:#222;padding:28px 30px;font:12px/1.5 system-ui,"Segoe UI",sans-serif;box-shadow:0 0 0 1px var(--ln2),0 20px 60px #0009;transform:rotate(1.2deg);transition:transform .25s}
+.sheet:hover{transform:rotate(0) scale(1.01)}
+.sheet::after{content:"";position:absolute;inset:auto 0 0;height:180px;background:linear-gradient(180deg,#fff0,#fff 70%)}
+.sh-head{display:flex;gap:16px;align-items:center;padding-bottom:12px;border-bottom:2px solid #1f3864}
+.sh-head img{width:68px;height:68px;border-radius:50%;object-fit:cover;object-position:50% 25%;background:#e8e8ea;flex:none}
+.sh-head b{display:block;font-size:17px;color:#1f3864;letter-spacing:.02em}
+.sh-head i{display:block;font-style:normal;color:#3b6fb6;font-weight:600;margin:2px 0}
+.sh-head small{color:#666;font-size:10.5px}
+.sheet h4{margin:14px 0 4px;font:700 11.5px system-ui,sans-serif;letter-spacing:.1em;color:#1f3864;border-bottom:1px solid #c9d3e3;padding-bottom:2px}
+.sheet p{margin:2px 0 6px}
+.sh-row{display:flex;justify-content:space-between;gap:10px}
+.sh-row span:last-child{color:#666;white-space:nowrap}
+.sh-open{position:absolute;z-index:1;left:50%;bottom:22px;transform:translateX(-50%);font:700 14px "Chakra Petch",sans-serif;color:#fff;background:#070708;padding:10px 20px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+@media(max-width:900px){.cvw{grid-template-columns:minmax(0,1fr)}.sheet{transform:none}}
+@media(max-width:600px){.sheet{padding:20px 18px}.sh-row{flex-direction:column;gap:0}}
 @media(max-width:900px){.hud,.skills{grid-template-columns:minmax(0,1fr)}.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.who{grid-template-columns:minmax(0,1fr)}.photo{aspect-ratio:16/9}.projects{grid-template-columns:minmax(0,1fr)}.links a{padding:8px;font-size:13px}}
 </style>
@@ -132,7 +152,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 <body>
 <header><div class="wrap">
   <a class="logo" href="#inicio"><svg viewBox="0 0 46 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5c-2.6 0-3.6 1.2-3.6 3.6v4.2c0 1.9-.9 3-2.9 3.7 2 .7 2.9 1.8 2.9 3.7v4.2c0 2.4 1 3.6 3.6 3.6" stroke-width="2.4"/><path d="M38 2.5c2.6 0 3.6 1.2 3.6 3.6v4.2c0 1.9.9 3 2.9 3.7-2 .7-2.9 1.8-2.9 3.7v4.2c0 2.4-1 3.6-3.6 3.6" stroke-width="2.4"/><g stroke-width="1.9"><path d="M19.6 7.2c0-2 1.5-3.3 3.4-3.3s3.4 1.3 3.4 3.3"/><path d="M20.6 4.6 18.8 2.4M25.4 4.6l1.8-2.2"/><path d="M23 7.4c-4.2 0-6.6 3.2-6.6 7.3 0 4.6 2.9 8 6.6 8s6.6-3.4 6.6-8c0-4.1-2.4-7.3-6.6-7.3Z"/><path d="M23 7.4v15.3M16.9 11.6c2.1 1.2 4 1.7 6.1 1.7s4-.5 6.1-1.7"/><path d="M16.6 13.4h-3.4l-1.6-2M16.6 17.2h-3.8M17.4 20.4l-2.8 1.6-.8 2.4M29.4 13.4h3.4l1.6-2M29.4 17.2h3.8M28.6 20.4l2.8 1.6.8 2.4"/></g></svg>Fran</a>
-  <nav class="links" aria-label="Principal"><a href="#inicio">Inicio</a><a href="#skills">Skills</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a></nav>
+  <nav class="links" aria-label="Principal"><a href="#inicio">Inicio</a><a href="#skills">Skills</a><a href="#proyectos">Proyectos</a><a href="#cv">CV</a><a href="#contacto">Contacto</a></nav>
   <a class="btn" href="#contacto" style="min-height:40px;padding:8px 16px">Hablemos</a>
 </div></header>
 
@@ -143,7 +163,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
     <div class="wrap" style="position:relative">
       <h1 class="glitch">Francisco Javier Herrera De Isla</h1>
       <div class="roles"><span>INGENIERO INFORMÁTICO DE SOFTWARE</span><span>·</span><span>SEGURIDAD WEB</span><span>·</span><span>APRENDIZ DE BUG HUNTER</span></div>
-      <div class="cta"><a class="btn pri" href="#proyectos">Ver proyectos</a><a class="btn" href="#skills">Ver skills</a><span class="cta-soc"><a class="btn ico" href="https://github.com/Franh28" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a class="btn ico" href="https://www.linkedin.com/in/francisco-javier-herrera" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a class="btn ico" href="mailto:fran.herrera.isla@gmail.com" aria-label="Correo" title="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a></span></div>
+      <div class="cta"><a class="btn pri" href="#proyectos">Ver proyectos</a><a class="btn" href="#skills">Ver skills</a><a class="btn" href="CV_Francisco_Herrera.pdf" target="_blank" rel="noopener">Ver CV ↗</a><span class="cta-soc"><a class="btn ico" href="https://github.com/Franh28" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a class="btn ico" href="https://www.linkedin.com/in/francisco-javier-herrera" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a class="btn ico" href="mailto:fran.herrera.isla@gmail.com" aria-label="Correo" title="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a></span></div>
     </div>
   </div>
   <div class="band ident"><div class="wrap">
@@ -208,6 +228,36 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   </div></div>
 </section>
 
+<section class="page" id="cv">
+  <div class="band"><div class="wrap cvw">
+    <div class="txt">
+      <h2>Mi CV</h2>
+      <p>Estudiante de 4.º de Ingeniería del Software en la Universidad de Sevilla, con base en backend y frontend y orientado a la seguridad de aplicaciones web. Busco <b style="color:var(--hi)">prácticas en ciberseguridad o desarrollo seguro</b>.</p>
+      <dl class="kv cvkv">
+        <dt>Formación</dt><dd>Ing. Informática – Ing. del Software (2023 – jun. 2027)</dd>
+        <dt>Seguridad</dt><dd>PortSwigger (128 labs) · HTB Academy CWES</dd>
+        <dt>Proyectos</dt><dd>Pocket Imperium · CTF propio · Senku automático</dd>
+        <dt>Idiomas</dt><dd>Español nativo · Inglés B1, preparando B2</dd>
+      </dl>
+      <div class="cvbtns"><a class="btn pri" href="CV_Francisco_Herrera.pdf" target="_blank" rel="noopener">Ver CV ↗</a><a class="btn" href="CV_Francisco_Herrera.pdf" download>Descargar PDF ↓</a></div>
+    </div>
+    <a class="sheet" href="CV_Francisco_Herrera.pdf" target="_blank" rel="noopener" aria-label="Abrir el CV completo en PDF">
+      <div class="sh-head"><img src="foto.png" alt=""><div><b>FRANCISCO JAVIER HERRERA DE ISLA</b><i>Estudiante de Ingeniería del Software · Ciberseguridad y seguridad de aplicaciones web</i><small>Sevilla, España · linkedin.com/in/francisco-javier-herrera · github.com/Franh28</small></div></div>
+      <h4>PERFIL</h4>
+      <p>Estudiante de 4.º de Ingeniería del Software (Universidad de Sevilla) con base en desarrollo backend y frontend (Java, Spring Boot, Node.js, React) y orientado a la seguridad de aplicaciones web. Me formo de forma autodidacta en PortSwigger Web Security Academy (128 labs) y HTB Academy, practicando vulnerabilidades del OWASP Top 10 con Burp Suite.</p>
+      <h4>FORMACIÓN</h4>
+      <div class="sh-row"><b>Grado en Ingeniería Informática – Ingeniería del Software</b><span>2023 – actualidad</span></div>
+      <div class="sh-row"><span>Universidad de Sevilla</span><span>4.º curso · fin previsto: jun. 2027</span></div>
+      <h4>PROYECTOS</h4>
+      <div class="sh-row"><b>Pocket Imperium · equipo de 6</b><span>2024</span></div>
+      <p>Juego de mesa digital con partidas en tiempo real, chat y estadísticas.</p>
+      <div class="sh-row"><b>CTF con retos web propios · con Jaime García</b><span>2026</span></div>
+      <p>Plataforma CTF basada en CTFd con 4 retos web propios de inyección SQL, XSS y lógica de negocio.</p>
+      <span class="sh-open">Ver CV completo ↗</span>
+    </a>
+  </div></div>
+</section>
+
 <section class="page" id="contacto">
   <div class="band"><div class="wrap">
     <div class="sechead"><h2>Contacto</h2><p>¿Prácticas, trabajo, una pregunta o un proyecto? Escríbeme.</p></div>
@@ -218,7 +268,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
       <div style="margin-top:18px"><button class="btn pri" type="submit">Enviar</button></div>
       <p class="ok" id="ok" aria-live="polite"></p>
     </div></form>
-    <div class="links2"><a class="btn" href="https://github.com/Franh28">GitHub ↗</a><a class="btn" href="https://www.linkedin.com/in/francisco-javier-herrera">LinkedIn ↗</a><a class="btn" href="mailto:fran.herrera.isla@gmail.com">fran.herrera.isla@gmail.com</a></div>
+    <div class="links2"><a class="btn" href="https://github.com/Franh28">GitHub ↗</a><a class="btn" href="https://www.linkedin.com/in/francisco-javier-herrera">LinkedIn ↗</a><a class="btn" href="CV_Francisco_Herrera.pdf" download>CV en PDF ↓</a><a class="btn" href="mailto:fran.herrera.isla@gmail.com">fran.herrera.isla@gmail.com</a></div>
   </div></div>
 </section>
 </main>
