@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Archivo de Fran</title>
+<meta name="claude:search" content="Portfolio de ciberseguridad con estética de panel HUD en negro y grises: esquinas biseladas, ficha de identidad tipo terminal, paneles de formación y herramientas, tarjetas de proyectos, formulario de contacto y una terminal interactiva con comandos como /help, /about y /contact.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Space+Mono:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="terminal.css">
+<style>
+/* VOICE a security operator's console, confident but honest about a beginner level
+   IDEA a HUD archive: bevelled panels, identity record, tool bays, glitch title
+   PICTURE the identity panel (photo slot + record) beside training and tool panels
+   COLOUR black ground, steel greys, white as the only light; soft white glow instead of neon
+   TYPE Chakra Petch for titles, Space Mono for text
+   LAYOUT laptop: hero band, then a two-column HUD; phone: one column of panels */
+:root{color-scheme:dark;--bg:#070708;--p:#111113;--p2:#18181b;--ln:#3b3b41;--ln2:#5a5a62;--ink:#ececef;--mut:#9a9aa2;--hi:#fff}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--bg)}
+body{margin:0;color:var(--ink);font:15px/1.65 "Space Mono",ui-monospace,monospace;overflow-x:clip;background:var(--bg);min-height:100svh;display:flex;flex-direction:column}
+a{color:inherit}
+p{margin:0}
+h1,h2,h3{font-family:"Chakra Petch",sans-serif;margin:0;line-height:1.05;letter-spacing:.01em;text-wrap:balance}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--hi);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto}
+.band{padding:clamp(32px,5vw,64px) max(4vw,16px)}
+.bev{clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+.panel{position:relative;background:linear-gradient(180deg,var(--p2),var(--p));border:1px solid var(--ln);padding:22px}
+.panel.bev{border:0;background:linear-gradient(180deg,var(--ln),#222226);padding:1px}
+.panel.bev>.in{background:linear-gradient(180deg,var(--p2),var(--p));padding:22px;height:100%;clip-path:inherit}
+.lbl{display:inline-block;font:700 12px "Chakra Petch",sans-serif;letter-spacing:.08em;color:var(--mut);margin-bottom:10px}
+.ticks{position:absolute;right:16px;top:10px;display:flex;gap:3px}
+.ticks i{width:10px;height:4px;background:var(--ln2);transform:skewX(-30deg)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 22px;font:700 14px "Chakra Petch",sans-serif;letter-spacing:.04em;text-decoration:none;border:1px solid var(--ln2);background:#ffffff08;color:var(--ink);cursor:pointer;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.btn.pri{background:linear-gradient(180deg,#fff,#c4c4ca);color:#070708;border-color:transparent;box-shadow:0 0 30px #ffffff33}
+.btn:hover{border-color:var(--hi)}
+.btn,.soc a,.tabs button,.proj .row a{transition:transform .08s,filter .15s,border-color .15s}
+.btn:hover,.soc a:hover,.tabs button:hover,.proj .row a:hover{filter:brightness(1.15);border-color:var(--hi)}
+.btn:active,.soc a:active,.tabs button:active,.proj .row a:active{transform:translateY(1px) scale(.97);filter:brightness(.85)}
+header{position:sticky;top:0;z-index:5;background:#070708e6;backdrop-filter:blur(8px);border-bottom:1px solid var(--ln)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:10px max(4vw,16px)}
+.logo{display:flex;align-items:center;gap:10px;font:700 20px "Chakra Petch",sans-serif;text-decoration:none;color:#fff}
+.logo svg{width:46px;height:28px;flex:none}
+.links{display:flex;flex-wrap:wrap;gap:2px}
+.links a{text-decoration:none;padding:8px 12px;font-size:14px;color:var(--mut)}
+.links a:hover{color:var(--hi)}
+.links a[aria-current=page]{color:var(--hi);box-shadow:inset 0 -2px 0 var(--hi)}
+main{flex:1}
+.page[hidden]{display:none}
+.hero{position:relative;text-align:center;overflow:hidden;background:radial-gradient(60% 80% at 50% 0%,#2a2a30,transparent 70%),linear-gradient(180deg,#0f0f11,var(--bg));border-bottom:1px solid var(--ln)}
+.rain{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:.4;pointer-events:none;mask-image:linear-gradient(180deg,#000,transparent 92%)}
+.glitch{position:relative;font-size:clamp(34px,6.4vw,82px);font-weight:700;letter-spacing:.02em;color:var(--hi);text-shadow:3px 0 #8a8a92,-3px 0 #3e3e44,0 0 40px #ffffff40}
+.roles{display:flex;justify-content:center;gap:8px 22px;flex-wrap:wrap;margin-top:18px;font-size:13px;color:var(--mut)}
+.hero .cta{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin-top:28px}
+.cta-soc{display:flex;gap:8px}
+.btn.ico{width:46px;padding:0}
+.btn.ico svg{width:20px;height:20px}
+.ident{text-align:center;padding-bottom:0}
+.ident h2{font-size:clamp(26px,3.4vw,38px)}
+.ident .tl{font:700 clamp(17px,2.2vw,24px) "Chakra Petch",sans-serif;margin-top:8px;color:var(--mut)}
+.ident .tl b{color:var(--hi)}
+.ident p.s{color:var(--mut);font-size:13px;margin-top:12px}
+.hud{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px}
+.who{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px}
+.photo{aspect-ratio:3/4;border:1px dashed var(--ln2);background:radial-gradient(circle,#ffffff2a 1px,transparent 1.4px) 0 0/6px 6px,linear-gradient(180deg,#1d1d21,#0c0c0e);display:grid;place-items:end center;padding:10px;font-size:12px;color:var(--mut);text-align:center}
+.photo{padding:0;overflow:hidden;border-style:solid}
+.photo img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block;filter:grayscale(.15) contrast(1.05)}
+@media(max-width:600px){.photo{aspect-ratio:auto;max-width:220px;height:280px;margin:0 auto;width:100%}}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:0;font-size:13px}
+.kv dt{color:var(--mut)}
+.kv dd{margin:0;color:var(--hi)}
+.kv dd::before{content:": ";color:var(--mut)}
+.sub{font:700 13px "Chakra Petch",sans-serif;color:var(--hi);margin:14px 0 6px;letter-spacing:.04em}
+.hello{margin-top:16px}
+.hello h3{font-size:19px;margin-bottom:8px}
+.hello p{color:var(--mut);font-size:14px}
+.hello .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--ln)}
+.soc{display:flex;gap:8px}
+.soc a{width:40px;height:40px;display:grid;place-items:center;border:1px solid var(--ln);text-decoration:none;font:700 13px "Chakra Petch",sans-serif}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.tabs button{font:600 13px "Chakra Petch",sans-serif;color:var(--mut);background:#ffffff06;border:1px solid var(--ln);padding:8px 14px;min-height:40px;cursor:pointer;clip-path:polygon(8px 0,100% 0,100% 100%,0 100%,0 8px)}
+.tabs button[aria-selected=true]{color:#070708;background:linear-gradient(180deg,#fff,#c4c4ca);border-color:transparent}
+.stackp{display:grid;gap:12px}
+.stackp h3{font-size:18px;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{font-size:13px;padding:7px 12px;border:1px solid var(--ln);background:#ffffff08}
+.chips span.on{border-color:var(--ln2);color:var(--hi)}
+.ph{border:1px dashed var(--ln2);background:repeating-linear-gradient(-45deg,#0000 0 6px,#ffffff0c 6px 7px);padding:8px 12px;font-size:13px;color:#cfcfd5}
+span.ph{display:inline-block;padding:3px 9px}
+.sechead{text-align:center;margin-bottom:28px}
+.sechead h2{font-size:clamp(30px,4.4vw,48px)}
+.sechead p{color:var(--mut);margin-top:8px;font-size:14px}
+.skills{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;align-items:start}
+.skills .txt h2{font-size:clamp(30px,4vw,44px)}
+.skills .txt p{color:var(--mut);margin:14px 0 22px}
+.bays{display:grid;gap:14px}
+.tools{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:10px}
+.tool{border:1px solid var(--ln);background:linear-gradient(180deg,#232327,#141416);padding:14px 10px;display:grid;justify-items:center;gap:8px;text-align:center;font-size:12.5px;clip-path:polygon(10px 0,100% 0,100% calc(100% - 10px),calc(100% - 10px) 100%,0 100%,0 10px)}
+.tool b{width:46px;height:46px;display:grid;place-items:center;font:700 16px "Chakra Petch",sans-serif;background:linear-gradient(180deg,#f2f2f4,#a9a9b0);color:#0a0a0b;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.projects{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.proj h3{font-size:18px}
+.proj p{color:var(--mut);font-size:13.5px;margin:8px 0}
+.proj .tg{font-size:12.5px;color:#cfcfd5}
+.shot{aspect-ratio:16/9;margin:12px 0;border:1px solid var(--ln);background:linear-gradient(135deg,#26262b,#0e0e10);display:grid;place-items:center;font-size:12px;color:var(--mut)}
+.proj .row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.proj .row a{font-size:13px}
+.shot span{display:grid;justify-items:center;gap:2px}
+.shot b{font:700 clamp(30px,3.4vw,44px)/1 "Chakra Petch",sans-serif;color:var(--hi)}
+.shot small{font-size:12px;color:var(--mut)}
+.proj .in{display:flex;flex-direction:column}
+.proj .row{margin-top:auto}
+.form{max-width:640px;margin:0 auto}
+.form label{display:block;font:700 13px "Chakra Petch",sans-serif;letter-spacing:.04em;margin:14px 0 6px}
+.form input,.form textarea{width:100%;font:16px "Space Mono",monospace;color:var(--hi);background:#0b0b0c;border:1px solid var(--ln);padding:12px}
+.form textarea{min-height:120px;resize:vertical}
+.form .ok{margin-top:14px;color:var(--hi);min-height:1.6em}
+.links2{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
+.termw{margin-top:16px}
+.termw .term{--t-bg:#0d0d0f;--t-bar:#18181b;border-radius:0;clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
+footer{border-top:1px solid var(--ln);padding:22px max(4vw,16px);font-size:13px;color:var(--mut);background:radial-gradient(60% 120% at 50% 100%,#1f1f23,transparent 70%)}
+footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.hud,.skills{grid-template-columns:minmax(0,1fr)}.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.who{grid-template-columns:minmax(0,1fr)}.photo{aspect-ratio:16/9}.projects{grid-template-columns:minmax(0,1fr)}.links a{padding:8px;font-size:13px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="logo" href="#inicio"><svg viewBox="0 0 46 28" aria-hidden="true" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2.5c-2.6 0-3.6 1.2-3.6 3.6v4.2c0 1.9-.9 3-2.9 3.7 2 .7 2.9 1.8 2.9 3.7v4.2c0 2.4 1 3.6 3.6 3.6" stroke-width="2.4"/><path d="M38 2.5c2.6 0 3.6 1.2 3.6 3.6v4.2c0 1.9.9 3 2.9 3.7-2 .7-2.9 1.8-2.9 3.7v4.2c0 2.4-1 3.6-3.6 3.6" stroke-width="2.4"/><g stroke-width="1.9"><path d="M19.6 7.2c0-2 1.5-3.3 3.4-3.3s3.4 1.3 3.4 3.3"/><path d="M20.6 4.6 18.8 2.4M25.4 4.6l1.8-2.2"/><path d="M23 7.4c-4.2 0-6.6 3.2-6.6 7.3 0 4.6 2.9 8 6.6 8s6.6-3.4 6.6-8c0-4.1-2.4-7.3-6.6-7.3Z"/><path d="M23 7.4v15.3M16.9 11.6c2.1 1.2 4 1.7 6.1 1.7s4-.5 6.1-1.7"/><path d="M16.6 13.4h-3.4l-1.6-2M16.6 17.2h-3.8M17.4 20.4l-2.8 1.6-.8 2.4M29.4 13.4h3.4l1.6-2M29.4 17.2h3.8M28.6 20.4l2.8 1.6.8 2.4"/></g></svg>Fran</a>
+  <nav class="links" aria-label="Principal"><a href="#inicio">Inicio</a><a href="#skills">Skills</a><a href="#proyectos">Proyectos</a><a href="#contacto">Contacto</a></nav>
+  <a class="btn" href="#contacto" style="min-height:40px;padding:8px 16px">Hablemos</a>
+</div></header>
+
+<main>
+<section class="page" id="inicio">
+  <div class="band hero">
+    <canvas class="rain" id="rain" aria-hidden="true"></canvas>
+    <div class="wrap" style="position:relative">
+      <h1 class="glitch">Francisco Javier Herrera De Isla</h1>
+      <div class="roles"><span>INGENIERO INFORMÁTICO DE SOFTWARE</span><span>·</span><span>SEGURIDAD WEB</span><span>·</span><span>APRENDIZ DE BUG HUNTER</span></div>
+      <div class="cta"><a class="btn pri" href="#proyectos">Ver proyectos</a><a class="btn" href="#skills">Ver skills</a><span class="cta-soc"><a class="btn ico" href="https://github.com/Franh28" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a class="btn ico" href="https://www.linkedin.com/in/francisco-javier-herrera" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a class="btn ico" href="mailto:fran.herrera.isla@gmail.com" aria-label="Correo" title="Correo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg></a></span></div>
+    </div>
+  </div>
+  <div class="band ident"><div class="wrap">
+    <p class="tl">Ingeniero informático de <b>software</b> | Aprendiz de <b>seguridad web</b></p>
+    <p class="s">Presentación breve: quién soy, qué estudio y qué estoy aprendiendo.</p>
+  </div></div>
+  <div class="band" style="padding-top:28px"><div class="wrap">
+    <div class="hud">
+      <div>
+        <div class="panel bev"><div class="in">
+          <span class="lbl">INICIANDO USUARIO…</span><span class="ticks"><i></i><i></i><i></i><i></i></span>
+          <div class="who">
+            <div class="photo"><img src="foto.png" alt="Foto de Francisco Javier Herrera De Isla" width="1448" height="1086"></div>
+            <div>
+              <div class="sub" style="margin-top:0">WHO AM I</div>
+              <dl class="kv">
+                <dt>User</dt><dd>franh28</dd>
+                <dt>Nombre</dt><dd>Francisco Javier Herrera De Isla</dd>
+                <dt>Rol</dt><dd>Estudiante · desarrollo y AppSec</dd>
+                <dt>Estudios</dt><dd>Ing. del Software, 4º (US)</dd>
+                <dt>Nivel sec.</dt><dd>Principiante</dd>
+              </dl>
+              <div class="sub">uname -a</div>
+              <dl class="kv"><dt>Stack</dt><dd>Java · Spring · React · Astro</dd><dt>Host</dt><dd>franh28.github.io</dd><dt>Base</dt><dd>Sevilla, España</dd></dl>
+            </div>
+          </div>
+        </div></div>
+        <div class="panel hello">
+          <h3>Hola, soy Fran</h3>
+          <p>Construyo aplicaciones web y aprendo a encontrar las vulnerabilidades que yo mismo podría introducir. Practico en laboratorios legales con Burp Suite y documento cómo se corrige cada fallo. Participo en CTFs con frecuencia</p>
+          <div class="row">
+            <div class="soc"><a href="https://github.com/Franh28" aria-label="GitHub"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a><a href="https://www.linkedin.com/in/francisco-javier-herrera" aria-label="LinkedIn">in</a><a href="mailto:fran.herrera.isla@gmail.com" aria-label="Correo">@</a></div>
+            <a class="btn pri" href="#contacto">Contactar</a>
+          </div>
+        </div>
+      </div>
+      <div class="panel bev"><div class="in stackp">
+        <span class="lbl" style="text-align:right">WHO AM I ??</span>
+        <div class="tabs" role="tablist" id="tabs"><button role="tab" aria-selected="true" data-t="0">Formación</button><button role="tab" aria-selected="false" data-t="1">Seguridad web</button><button role="tab" aria-selected="false" data-t="2">Desarrollo</button></div>
+        <div id="tabp"></div>
+      </div></div>
+    </div>
+    <div class="termw"><div class="term" data-term></div></div>
+  </div></div>
+</section>
+
+<section class="page" id="skills">
+  <div class="band"><div class="wrap skills">
+    <div class="txt">
+      <h2>Mis skills</h2>
+      <p>Uso herramientas de desarrollo y de pruebas de seguridad para entender cómo se rompe una aplicación web y cómo se protege. Mi nivel en seguridad es de principiante: estas son las herramientas con las que practico.</p>
+      <a class="btn pri" href="#proyectos">Ver proyectos</a>
+    </div>
+    <div class="bays" id="bays"></div>
+  </div></div>
+</section>
+
+<section class="page" id="proyectos">
+  <div class="band"><div class="wrap">
+    <div class="sechead"><h2>Proyectos</h2><p>Proyectos personales, de la carrera y de seguridad web</p></div>
+    <div class="projects" id="projects"></div>
+  </div></div>
+</section>
+
+<section class="page" id="contacto">
+  <div class="band"><div class="wrap">
+    <div class="sechead"><h2>Contacto</h2><p>¿Prácticas, una pregunta o un proyecto? Escríbeme.</p></div>
+    <form class="form panel bev" id="form" novalidate><div class="in">
+      <label for="f-n">Nombre *</label><input id="f-n" required autocomplete="name">
+      <label for="f-e">Correo *</label><input id="f-e" type="email" required autocomplete="email">
+      <label for="f-m">Mensaje</label><textarea id="f-m"></textarea>
+      <div style="margin-top:18px"><button class="btn pri" type="submit">Enviar</button></div>
+      <p class="ok" id="ok" aria-live="polite"></p>
+    </div></form>
+    <div class="links2"><a class="btn" href="https://github.com/Franh28">GitHub ↗</a><a class="btn" href="https://www.linkedin.com/in/francisco-javier-herrera">LinkedIn ↗</a><a class="btn" href="mailto:fran.herrera.isla@gmail.com">fran.herrera.isla@gmail.com</a></div>
+  </div></div>
+</section>
+</main>
+
+<footer><div class="wrap"><span>© 2026 Francisco Javier Herrera De Isla</span><span>Demo: los recuadros discontinuos son huecos por rellenar</span></div></footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  // Lluvia tipo Matrix: columnas que caen a lo ancho de todo el hero
+  {
+    const cv = $("rain"), ctx = cv.getContext("2d");
+    const ch = "01ABCDEF<>/{}#$アカサタナハマヤラワ";
+    const fs = 14, still = matchMedia("(prefers-reduced-motion: reduce)");
+    let w = 0, h = 0, drops = [], speeds = [];
+    const pick = () => ch[Math.floor(Math.random() * ch.length)];
+    const resize = () => {
+      const dpr = devicePixelRatio || 1, b = cv.getBoundingClientRect();
+      w = b.width; h = b.height;
+      cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.font = `${fs}px "JetBrains Mono", monospace`;
+      const cols = Math.ceil(w / fs), rows = Math.ceil(h / fs);
+      drops = Array.from({length:cols}, (_, i) => drops[i] ?? -Math.random() * rows);
+      speeds = Array.from({length:cols}, (_, i) => speeds[i] ?? .4 + Math.random() * .7);
+      if (still.matches) staticFrame();
+    };
+    const staticFrame = () => {
+      ctx.clearRect(0, 0, w, h); ctx.fillStyle = "#9a9aa2";
+      for (let x = 0; x < w; x += fs) for (let y = fs; y < h; y += fs) if (Math.random() < .3) ctx.fillText(pick(), x, y);
+    };
+    const step = () => {
+      // desvanece lo dibujado (deja ver el degradado del hero por debajo)
+      ctx.globalCompositeOperation = "destination-out";
+      ctx.fillStyle = "rgba(0,0,0,.09)"; ctx.fillRect(0, 0, w, h);
+      ctx.globalCompositeOperation = "source-over";
+      for (let i = 0; i < drops.length; i++) {
+        const y = drops[i] * fs;
+        if (y > 0) {
+          ctx.fillStyle = "#c4c4ca"; ctx.fillText(pick(), i * fs, y - fs);
+          ctx.fillStyle = "#ffffff"; ctx.fillText(pick(), i * fs, y);
+        }
+        drops[i] += speeds[i];
+        if (y > h && Math.random() > .975) { drops[i] = 0; speeds[i] = .4 + Math.random() * .7; }
+      }
+    };
+    let last = 0;
+    const loop = t => {
+      requestAnimationFrame(loop);
+      if (still.matches || !cv.offsetParent || t - last < 50) return;
+      last = t; step();
+    };
+    new ResizeObserver(resize).observe(cv);
+    resize(); requestAnimationFrame(loop);
+  }
+
+  const tabs = [
+    ["PortSwigger Web Security Academy", ["128 labs resueltos","Apprentice y Practitioner","Burp Suite"], "Notas y soluciones de cada lab en mi repo Cerebro digital."],
+    ["HTB Academy · Web Penetration Tester (CWES)", ["Empiezo en diciembre de 2026","Ruta CWES"], "Objetivo: examen CWES a principios de febrero de 2027."],
+    ["Ingeniería del Software, Universidad de Sevilla", ["4º curso","Java","Spring Boot","React"], ""],
+    ["Ingeniería Informática – Ingeniería del Software · Universidad de Sevilla", ["Desde 2023","4º curso"], "Grado en Ingeniería Informática, mención en Ingeniería del Software."]
+  ];
+  const tabsets = [[3,0,1],[0],[2]];
+  const showTab = i => {
+    for (const b of $("tabs").children) b.setAttribute("aria-selected", b.dataset.t == i);
+    $("tabp").innerHTML = tabsets[i].map(k => { const [t,c,p] = tabs[k]; return `<div class="panel"><h3>${t}</h3><div class="chips">${c.map((x,j) => `<span${j ? "" : ' class="on"'}>${x}</span>`).join("")}</div>${p ? `<p style="margin-top:10px;font-size:13.5px;color:var(--mut)">${p}</p>` : ""}</div>`; }).join("");
+  };
+  $("tabs").addEventListener("click", e => { const b = e.target.closest("button"); if (b) showTab(+b.dataset.t); });
+  showTab(0);
+
+  const bays = [
+    ["Herramientas de seguridad", [["Bp","Burp Suite"],["10","OWASP Top 10"],["PS","PortSwigger"],["HB","HTB Academy"]]],
+    ["Lenguajes", [["Jv","Java"],["Py","Python"],["JS","JavaScript"],["TS","TypeScript"],["SQL","SQL"]]],
+    ["Web y backend", [["Sb","Spring Boot"],["Re","React"],["Nd","Node.js"],["As","Astro"],["My","MySQL"],["Dk","Docker"]]],
+    ["Herramientas", [["Gt","Git"],["GH","GitHub"],["$_","Linux"],["Ob","Obsidian"]]]
+  ];
+  $("bays").innerHTML = bays.map(([t,items]) => `<div class="panel bev"><div class="in"><span class="ticks"><i></i><i></i><i></i><i></i></span><h3 style="font-size:18px;margin-bottom:14px">${t}</h3><div class="tools">${items.map(([a,n]) => `<div class="tool"><b>${a}</b>${n}</div>`).join("")}</div></div></div>`).join("");
+
+  const projects = [
+    ["Cerebro digital","Mis notas de PortSwigger Academy en Obsidian: teoría, chuleta y solución de cada laboratorio, organizadas por tema y nivel.","Obsidian · Markdown · Burp Suite","128","labs resueltos · 21 temas","https://github.com/Franh28/Cerebro-digital"],
+    ["CTF con retos web propios","Plataforma CTF basada en CTFd, hecha con Jaime García, con retos propios de SQL injection, XSS y lógica de negocio. Me encargué del despliegue con Docker Compose, la plantilla de retos y las pistas.","Python · CTFd · Docker","4","retos web propios","https://github.com/Franh28/CTFd"],
+    ["Pocket Imperium","Juego de mesa digital con partidas en tiempo real, chat y estadísticas, hecho en equipo para la asignatura DP1. Trabajé en el tablero y la puntuación del frontend, la paginación de usuarios y los tests de controladores.","Java 21 · Spring Boot · React · WebSockets","6","personas en el equipo","https://github.com/gii-is-DP1/dp1-2025-2026-l4-3"],
+    ["Senku IA","Pendiente: descripción del proyecto y tu papel en él.","Stack: pendiente","","","https://github.com/JaimeGarcia2005/senku_ia"],
+    ["Este portfolio","Web estática con terminal interactiva, publicada en GitHub Pages.","HTML · CSS · JavaScript","/help","prueba la terminal","https://github.com/Franh28/Franh28.github.io"]
+  ];
+  $("projects").innerHTML = projects.map(([t,d,g,n,sub,u]) => `<article class="panel bev proj"><div class="in"><h3>${t}</h3><p>${d}</p><div class="tg">${g}</div><div class="shot">${n ? `<span><b>${n}</b><small>${sub}</small></span>` : `<span class="ph">Pendiente</span>`}</div><div class="row"><a class="btn" href="${u}" style="min-height:38px;padding:6px 14px">Código ↗</a></div></div></article>`).join("");
+
+  $("form").addEventListener("submit", e => {
+    e.preventDefault();
+    const n = $("f-n").value.trim(), m = $("f-e").value.trim();
+    $("ok").textContent = !n || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m) ? "Revisa el nombre y el correo." : "Demo: el formulario todavía no envía mensajes. Conéctalo a un servicio de formularios al publicarlo.";
+  });
+
+  // Enlaces externos (GitHub, LinkedIn, código…) en una pestaña nueva
+  for (const a of document.querySelectorAll('a[href^="http"]')) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
+
+  const pages = [...document.querySelectorAll(".page")], navs = [...document.querySelectorAll(".links a")];
+  const route = () => {
+    const id = location.hash.slice(1), cur = pages.some(p => p.id === id) ? id : "inicio";
+    for (const p of pages) p.hidden = p.id !== cur;
+    for (const a of navs) a.getAttribute("href") === "#" + cur ? a.setAttribute("aria-current","page") : a.removeAttribute("aria-current");
+    window.scrollTo(0, 0);
+  };
+  addEventListener("hashchange", route); route();
+}
+</script>
+<script src="terminal.js"></script>
+</body>
+</html>
