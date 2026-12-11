@@ -1,6 +1,6 @@
-# Franh28.github.io
+# Francisco Javier Herrera De Isla
 
-Portfolio personal de Francisco Javier Herrera De Isla: desarrollo de software y seguridad de aplicaciones web.
+Portfolio personal de Francisco Javier Herrera De Isla: ingeniero informático de software y seguridad de aplicaciones web.
 
 Web estática (HTML, CSS y JavaScript, sin dependencias) publicada con GitHub Pages en https://franh28.github.io
 
