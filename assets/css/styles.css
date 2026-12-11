@@ -49,7 +49,7 @@ main{flex:1}
 .ident h2{font-size:clamp(26px,3.4vw,38px)}
 .ident .tl{font:700 clamp(17px,2.2vw,24px) "Chakra Petch",sans-serif;margin-top:8px;color:var(--mut)}
 .ident .tl b{color:var(--hi)}
-.ident p.s{color:var(--mut);font-size:13px;margin-top:12px}
+.ident p.s{color:var(--mut);font-size:14px;margin:12px auto 0;max-width:760px;text-wrap:pretty}
 .hud{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:16px}
 .who{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px}
 .photo{aspect-ratio:3/4;border:1px dashed var(--ln2);background:radial-gradient(circle,#ffffff2a 1px,transparent 1.4px) 0 0/6px 6px,linear-gradient(180deg,#1d1d21,#0c0c0e);display:grid;place-items:end center;padding:10px;font-size:12px;color:var(--mut);text-align:center}
