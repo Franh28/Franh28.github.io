@@ -60,7 +60,7 @@ main{flex:1}
 .kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 14px;margin:0;font-size:13px}
 .kv dt{color:var(--mut)}
 .kv dd{margin:0;color:var(--hi)}
-.kv dd::before{content:": ";color:var(--mut)}
+.kv dt::after{content:" :";color:var(--mut)} /* los ":" van con la etiqueta, así el texto largo se alinea al pasar de línea */
 .sub{font:700 13px "Chakra Petch",sans-serif;color:var(--hi);margin:14px 0 6px;letter-spacing:.04em}
 .hello{margin-top:16px}
 .hello h3{font-size:19px;margin-bottom:8px}
@@ -153,14 +153,97 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
 @media(max-width:600px){.sheet{padding:20px 18px}.sh-row{flex-direction:column;gap:0}}
 @media(max-width:900px){.hud,.skills{grid-template-columns:minmax(0,1fr)}.projects{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.who{grid-template-columns:minmax(0,1fr)}.photo{aspect-ratio:16/9}.projects{grid-template-columns:minmax(0,1fr)}}
-/* Móvil: cabecera en dos filas compactas (logo / menú deslizable) y sin el botón "Hablemos", que ya está en el menú como Contacto */
-@media(max-width:600px){
-  header .wrap{flex-direction:column;align-items:stretch;gap:2px;padding:8px 0 0}
-  header .logo{padding:0 16px}
+/* Botón de menú de tres líneas: solo en pantallas estrechas */
+.menu-btn{display:none;width:44px;height:40px;padding:0 11px;border:1px solid var(--ln2);background:#ffffff08;cursor:pointer;flex-direction:column;justify-content:center;gap:5px;clip-path:polygon(8px 0,100% 0,100% calc(100% - 8px),calc(100% - 8px) 100%,0 100%,0 8px)}
+.menu-btn span{display:block;height:2px;background:var(--hi);transition:transform .2s,opacity .2s}
+header.open .menu-btn span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+header.open .menu-btn span:nth-child(2){opacity:0}
+header.open .menu-btn span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:760px){
+  header .wrap{flex-wrap:nowrap;padding:8px 16px}
   header .wrap>.btn{display:none}
-  .links{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:0 8px}
-  .links::-webkit-scrollbar{display:none}
-  .links a{white-space:nowrap;padding:12px 10px;font-size:14px}
+  .menu-btn{display:flex}
+  .links{display:none;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;padding:6px 16px 14px;background:#0b0b0c;border-bottom:1px solid var(--ln);box-shadow:0 20px 40px #000a}
+  header.open .links{display:flex}
+  .links a{padding:13px 6px;font-size:15px;color:var(--ink);border-bottom:1px solid #ffffff12}
+  .links a:last-child{border-bottom:0}
+  .links a[aria-current=page]{box-shadow:inset 3px 0 0 var(--hi);padding-left:14px;color:var(--hi)}
+}
+
+/* Móvil: todo más compacto */
+@media(max-width:600px){
+  body{font-size:14px}
+  .band{padding:26px 16px}
+  .logo{font-size:18px}
+  .logo svg{width:40px;height:24px}
+  /* Inicio */
+  .hero{padding-top:30px;padding-bottom:30px}
+  .glitch{font-size:clamp(30px,9vw,38px);text-shadow:2px 0 #8a8a92,-2px 0 #3e3e44,0 0 30px #ffffff40}
+  .roles{flex-direction:column;gap:2px;margin-top:12px;font-size:11.5px;letter-spacing:.04em}
   .roles span:nth-child(even){display:none}
-  .roles{flex-direction:column;gap:4px}
+  .hero .cta{gap:8px;margin-top:20px}
+  .btn{min-height:42px;padding:8px 16px;font-size:13px}
+  .btn.ico{width:42px}
+  .ident{padding-top:22px}
+  .ident .tl{font-size:16px;line-height:1.3}
+  .ident .tl span{display:block}
+  .ident .tl .sep{display:none}
+  .ident p.s{font-size:13px;line-height:1.6}
+  .panel,.panel.bev>.in{padding:16px}
+  .lbl{font-size:11px;margin-bottom:8px}
+  .who{gap:14px}
+  .photo{width:132px;height:164px;max-width:none;aspect-ratio:auto;margin:0 auto}
+  .kv{font-size:12.5px;gap:3px 10px}
+  .sub{margin:12px 0 4px;font-size:12px}
+  .hello{margin-top:12px}
+  .hello h3{font-size:17px}
+  .hello p{font-size:13px}
+  .hello .row{margin-top:12px;padding-top:12px}
+  .soc a{width:38px;height:38px}
+  .stackp{gap:10px}
+  .stackp h3{font-size:15.5px;margin-bottom:8px}
+  .tabs{margin-bottom:4px}
+  .tabs button{min-height:36px;padding:6px 12px;font-size:12.5px}
+  .chips{gap:6px}
+  .chips span{font-size:12px;padding:5px 9px}
+  .termw{margin-top:12px}
+  .term{height:360px}
+  /* Títulos de sección */
+  .sechead{margin-bottom:18px}
+  .sechead h2,.skills .txt h2,.cvw .txt h2{font-size:28px}
+  .sechead p{font-size:13px}
+  /* Skills: 3 logos por fila */
+  .skills{gap:18px}
+  .skills .txt p{margin:10px 0 16px;font-size:13px}
+  .bays{gap:12px}
+  .tools{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .tool{padding:10px 4px;gap:6px;font-size:11px}
+  .tool b{width:40px;height:40px}
+  .tool b img{width:22px;height:22px}
+  /* Proyectos */
+  .projects{gap:12px}
+  .proj h3{font-size:16.5px}
+  .proj .stat b{font-size:20px}
+  .proj p{font-size:13px}
+  .proj .tg{font-size:12px;margin-bottom:12px}
+  .shot{margin-bottom:12px}
+  /* CV */
+  .cvw{gap:20px}
+  .cvw .txt>p{margin:10px 0 14px;font-size:13px}
+  .cvkv{margin-bottom:16px}
+  .cvbtns{gap:8px}
+  .sheet{max-height:380px;padding:18px 16px}
+  .sh-head{gap:12px}
+  .sh-head img{width:52px;height:52px}
+  .sh-head b{font-size:14.5px}
+  .sh-head i{font-size:11px}
+  .sheet::after{height:140px}
+  /* Contacto */
+  .form label{margin:10px 0 4px}
+  .form input,.form textarea{padding:10px}
+  .form textarea{min-height:100px}
+  .links2{gap:8px;margin-top:16px}
+  footer{padding:16px;font-size:12px}
+  footer .wrap{gap:2px}
+  .who .kv{grid-template-columns:92px minmax(0,1fr)}
 }

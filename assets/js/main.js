@@ -128,6 +128,18 @@
   // Enlaces externos (GitHub, LinkedIn, código…) en una pestaña nueva
   for (const a of document.querySelectorAll('a[href^="http"]')) { a.target = "_blank"; a.rel = "noopener noreferrer"; }
 
+  // Menú de tres líneas (móvil)
+  const header = document.querySelector("header"), menuBtn = $("menu-btn");
+  const setMenu = open => {
+    header.classList.toggle("open", open);
+    menuBtn.setAttribute("aria-expanded", open);
+    menuBtn.setAttribute("aria-label", open ? "Cerrar menú" : "Abrir menú");
+  };
+  menuBtn.addEventListener("click", () => setMenu(!header.classList.contains("open")));
+  $("nav").addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && header.classList.contains("open")) { setMenu(false); menuBtn.focus(); } });
+  document.addEventListener("click", e => { if (!header.contains(e.target)) setMenu(false); });
+
   const pages = [...document.querySelectorAll(".page")], navs = [...document.querySelectorAll(".links a")];
   const route = () => {
     const id = location.hash.slice(1), cur = pages.some(p => p.id === id) ? id : "inicio";
