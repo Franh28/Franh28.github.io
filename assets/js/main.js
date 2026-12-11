@@ -78,11 +78,45 @@
   ];
   $("projects").innerHTML = projects.map(([t,d,g,n,sub,u,img]) => `<article class="panel bev proj"><div class="in"><div class="shot"><img src="assets/img/proyectos/${img}.svg" alt="" loading="lazy"></div><h3>${t}</h3>${n ? `<div class="stat"><b>${n}</b><small>${sub}</small></div>` : ""}<p>${d}</p><div class="tg">${g}</div><div class="row"><a class="btn" href="${u}" style="min-height:38px;padding:6px 14px">Código ↗</a></div></div></article>`).join("");
 
-  $("form").addEventListener("submit", e => {
-    e.preventDefault();
-    const n = $("f-n").value.trim(), m = $("f-e").value.trim();
-    $("ok").textContent = !n || !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(m) ? "Revisa el nombre y el correo." : "Demo: el formulario todavía no envía mensajes. Conéctalo a un servicio de formularios al publicarlo.";
-  });
+  // Formulario de contacto.
+  // Con FORMSPREE_ID vacío, "Enviar" abre el programa de correo del visitante con el mensaje ya escrito.
+  // Para recibir los mensajes directamente: crea un formulario en https://formspree.io y pega aquí su ID
+  // (lo que va después de /f/ en la URL que te dan, p. ej. "xyzabcd").
+  const FORMSPREE_ID = "xvkrkayy";
+  {
+    const form = $("form"), out = $("ok"), btn = $("f-btn");
+    const say = (msg, err) => { out.textContent = msg; out.classList.toggle("err", !!err); };
+    const mailto = document.querySelector('a[href^="mailto:"]')?.getAttribute("href");
+    form.addEventListener("submit", async e => {
+      e.preventDefault();
+      const f = { n: $("f-n"), e: $("f-e"), s: $("f-s"), m: $("f-m") };
+      const bad = [
+        [f.n, !f.n.value.trim()],
+        [f.e, !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.e.value.trim())],
+        [f.m, f.m.value.trim().length < 10]
+      ];
+      for (const [el, wrong] of bad) el.setAttribute("aria-invalid", wrong);
+      const first = bad.find(([, wrong]) => wrong);
+      if (first) { first[0].focus(); return say("Revisa los campos marcados: nombre, un correo válido y un mensaje de al menos 10 caracteres.", true); }
+      if (form.elements._gotcha.value) return; // bot
+
+      const asunto = f.s.value.trim() || "Contacto desde el portfolio";
+      if (!FORMSPREE_ID) {
+        const body = `${f.m.value.trim()}\n\n— ${f.n.value.trim()} (${f.e.value.trim()})`;
+        location.href = `${mailto}?subject=${encodeURIComponent(asunto)}&body=${encodeURIComponent(body)}`;
+        return say("Se ha abierto tu programa de correo con el mensaje listo. Si no se abre, escríbeme directamente al correo de abajo.");
+      }
+      btn.disabled = true; btn.textContent = "Enviando…"; say("");
+      try {
+        const data = new FormData(form); data.set("_subject", asunto); data.set("_replyto", f.e.value.trim());
+        const r = await fetch(`https://formspree.io/f/${FORMSPREE_ID}`, { method: "POST", body: data, headers: { Accept: "application/json" } });
+        if (!r.ok) throw new Error(r.status);
+        form.reset(); say("¡Mensaje enviado! Te responderé lo antes posible.");
+      } catch {
+        say("No se ha podido enviar. Prueba de nuevo o escríbeme directamente al correo de abajo.", true);
+      } finally { btn.disabled = false; btn.textContent = "Enviar"; }
+    });
+  }
 
   // Enlaces externos (GitHub, LinkedIn, código…) en una pestaña nueva
   for (const a of document.querySelectorAll('a[href^="http"]')) { a.target = "_blank"; a.rel = "noopener noreferrer"; }

@@ -108,6 +108,10 @@ span.ph{display:inline-block;padding:3px 9px}
 .form input,.form textarea{width:100%;font:16px "Space Mono",monospace;color:var(--hi);background:#0b0b0c;border:1px solid var(--ln);padding:12px}
 .form textarea{min-height:120px;resize:vertical}
 .form .ok{margin-top:14px;color:var(--hi);min-height:1.6em}
+.form .ok.err{color:#ff8a8a}
+.form [aria-invalid=true]{border-color:#ff8a8a}
+.form button[disabled]{opacity:.6;cursor:wait}
+.form .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
 .links2{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
 .termw{margin-top:16px}
 .termw .term{--t-bg:#0d0d0f;--t-bar:#18181b;border-radius:0;clip-path:polygon(18px 0,100% 0,100% calc(100% - 18px),calc(100% - 18px) 100%,0 100%,0 18px)}
