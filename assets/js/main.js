@@ -49,7 +49,7 @@
 
   const tabs = [
     ["PortSwigger Web Security Academy", ["128 labs resueltos","Apprentice y Practitioner","Burp Suite"], "Notas y soluciones de cada lab en mi repo Cerebro digital."],
-    ["HTB Academy · Web Penetration Tester (CWES)", ["Empiezo en diciembre de 2026","Ruta CWES"], "Objetivo: examen CWES a principios de febrero de 2027."],
+    ["HTB Academy · Web Penetration Tester (CWES)", ["Empiezo en diciembre de 2026","Ruta CWES"], "Objetivo: examen CWES a finales de marzo de 2027."],
     ["Ingeniería del Software, Universidad de Sevilla", ["4º curso","Java","Spring Boot","React"], ""],
     ["Ingeniería Informática – Ingeniería del Software · Universidad de Sevilla", ["Desde 2023","4º curso"], "Grado en Ingeniería Informática, mención en Ingeniería del Software."]
   ];
@@ -73,8 +73,7 @@
     ["Cerebro digital","Mis notas de PortSwigger Academy en Obsidian: teoría, chuleta y solución de cada laboratorio, organizadas por tema y nivel.","Obsidian · Markdown · Burp Suite","128","labs resueltos · 21 temas","https://github.com/Franh28/Cerebro-digital","cerebro"],
     ["CTF con retos web propios","Plataforma CTF basada en CTFd con retos propios de SQL injection, XSS y lógica de negocio. Me encargué del despliegue con Docker Compose, la plantilla de retos y las pistas.","Python · CTFd · Docker","4","retos web propios","https://github.com/Franh28/CTFd","ctf"],
     ["Pocket Imperium","Juego de mesa digital con partidas en tiempo real, chat y estadísticas, hecho en equipo para la asignatura DP1. Trabajé en el tablero y la puntuación del frontend, la paginación de usuarios y los tests de controladores.","Java 21 · Spring Boot · React · WebSockets","6","personas en el equipo","https://github.com/gii-is-DP1/dp1-2025-2026-l4-3","pocket"],
-    ["Senku automático","Sistema de planificación automática que resuelve el Senku (solitario), hecho en pareja para la asignatura de IA. Modelamos el juego en PDDL y comparamos el planificador Fast Downward con un Beam Search propio en Python, guiado por una heurística Pagoda. Nuestro Beam Search resolvió los 4 tableros en menos de 5 s.","Python · PDDL · Unified Planning · Fast Downward","4","tableros resueltos · < 5 s cada uno","https://github.com/JaimeGarcia2005/senku_ia","senku"],
-    ["Este portfolio","Web estática con terminal interactiva, publicada en GitHub Pages.","HTML · CSS · JavaScript","/help","prueba la terminal","https://github.com/Franh28/Franh28.github.io","portfolio"]
+    ["Senku automático","Sistema de planificación automática que resuelve el Senku (solitario), hecho en pareja para la asignatura de IA. Modelamos el juego en PDDL y comparamos el planificador Fast Downward con un Beam Search propio en Python, guiado por una heurística Pagoda. Nuestro Beam Search resolvió los 4 tableros en menos de 5 s.","Python · PDDL · Unified Planning · Fast Downward","4","tableros resueltos · < 5 s cada uno","https://github.com/JaimeGarcia2005/senku_ia","senku"]
   ];
   $("projects").innerHTML = projects.map(([t,d,g,n,sub,u,img]) => `<article class="panel bev proj"><div class="in"><div class="shot"><img src="assets/img/proyectos/${img}.svg" alt="" loading="lazy"></div><h3>${t}</h3>${n ? `<div class="stat"><b>${n}</b><small>${sub}</small></div>` : ""}<p>${d}</p><div class="tg">${g}</div><div class="row"><a class="btn" href="${u}" style="min-height:38px;padding:6px 14px">Código ↗</a></div></div></article>`).join("");
 
